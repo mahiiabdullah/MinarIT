@@ -32,13 +32,12 @@ export default function Hero() {
 
         {/* Headline */}
         <h1 className="font-display font-bold text-white leading-tight text-4xl md:text-6xl lg:text-7xl">
-          We Automate the Work<br />
-          Slowing Your Business Down
+          Less Manual Work. More Revenue.
         </h1>
 
         {/* Subtext */}
         <p className="text-base md:text-lg text-slate-400 text-center max-w-md mx-auto mt-6">
-          Custom software and AI for restaurants, clinics, NGOs, and e-commerce.
+          One Custom System. Built for You.
         </p>
 
         {/* Buttons */}
