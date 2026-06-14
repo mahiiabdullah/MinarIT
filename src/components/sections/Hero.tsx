@@ -59,6 +59,11 @@ export default function Hero() {
           </motion.span>
         </h1>
 
+        {/* Subtext */}
+        <p className="text-base md:text-lg text-slate-400 text-center max-w-lg mx-auto mt-6">
+          We replace manual work with custom software designed exclusively for how your business actually runs.
+        </p>
+
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10 w-full sm:w-auto">
           <Link
@@ -80,22 +85,22 @@ export default function Hero() {
         {/* Stats */}
         <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 mt-16">
           <div className="flex flex-col items-center">
-            <span className="text-xl font-bold font-mono text-white">80%</span>
-            <span className="text-xs text-slate-500 mt-1">Manual tasks eliminated</span>
+            <span className="text-xl font-bold font-mono text-white">40+</span>
+            <span className="text-xs text-slate-500 mt-1">Custom systems built</span>
           </div>
           
           <div className="hidden md:block w-px h-8 bg-white/10" />
           
           <div className="flex flex-col items-center">
-            <span className="text-xl font-bold font-mono text-white">20hrs</span>
-            <span className="text-xs text-slate-500 mt-1">Saved every week</span>
+            <span className="text-xl font-bold font-mono text-white">6</span>
+            <span className="text-xs text-slate-500 mt-1">Core industries served</span>
           </div>
           
           <div className="hidden md:block w-px h-8 bg-white/10" />
           
           <div className="flex flex-col items-center">
-            <span className="text-xl font-bold font-mono text-white">30 - 50%</span>
-            <span className="text-xs text-slate-500 mt-1">Average revenue growth</span>
+            <span className="text-xl font-bold font-mono text-white">3x</span>
+            <span className="text-xs text-slate-500 mt-1">Average client ROI</span>
           </div>
         </div>
       </motion.div>
