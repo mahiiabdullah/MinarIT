@@ -20,7 +20,7 @@ export default function Hero() {
 
       {/* Content — single fade-up animation */}
       <motion.div
-        className="relative z-10 flex flex-col items-center text-center w-full max-w-3xl mx-auto"
+        className="relative z-10 flex flex-col items-center text-center w-full max-w-4xl mx-auto"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -31,14 +31,33 @@ export default function Hero() {
         </p>
 
         {/* Headline */}
-        <h1 className="font-display font-bold text-white leading-tight text-4xl md:text-6xl lg:text-7xl">
-          Less Manual Work. More Revenue.
+        <h1 className="font-display font-bold leading-tight flex flex-col items-center gap-2 md:gap-3">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.10 }}
+            className="text-white text-5xl md:text-6xl"
+          >
+            Less Manual Work.
+          </motion.span>
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.22 }}
+            className="text-white text-5xl md:text-6xl"
+          >
+            More Revenue.
+          </motion.span>
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.34 }}
+            className="text-transparent bg-clip-text text-5xl md:text-6xl mt-2 md:mt-4"
+            style={{ backgroundImage: "linear-gradient(to right, #8B5CF6, #06B6D4)" }}
+          >
+            One Custom System. Built for You.
+          </motion.span>
         </h1>
-
-        {/* Subtext */}
-        <p className="text-base md:text-lg text-slate-400 text-center max-w-md mx-auto mt-6">
-          One Custom System. Built for You.
-        </p>
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-10 w-full sm:w-auto">
@@ -56,6 +75,28 @@ export default function Hero() {
           >
             Talk to Us
           </Link>
+        </div>
+
+        {/* Stats */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10 mt-16">
+          <div className="flex flex-col items-center">
+            <span className="text-xl font-bold font-mono text-white">80%</span>
+            <span className="text-xs text-slate-500 mt-1">Manual tasks eliminated</span>
+          </div>
+          
+          <div className="hidden md:block w-px h-8 bg-white/10" />
+          
+          <div className="flex flex-col items-center">
+            <span className="text-xl font-bold font-mono text-white">20hrs</span>
+            <span className="text-xs text-slate-500 mt-1">Saved every week</span>
+          </div>
+          
+          <div className="hidden md:block w-px h-8 bg-white/10" />
+          
+          <div className="flex flex-col items-center">
+            <span className="text-xl font-bold font-mono text-white">30 - 50%</span>
+            <span className="text-xs text-slate-500 mt-1">Average revenue growth</span>
+          </div>
         </div>
       </motion.div>
     </section>
