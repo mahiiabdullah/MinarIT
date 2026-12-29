@@ -4,10 +4,10 @@
   <p><strong>Next-generation business operating systems, intelligent automation, and custom AI software.</strong></p>
 
   <p>
-    <a href="#features"><img src="https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js" alt="Next.js 14" /></a>
-    <a href="#features"><img src="https://img.shields.io/badge/TypeScript-Strict-blue?style=for-the-badge&logo=typescript" alt="TypeScript" /></a>
-    <a href="#features"><img src="https://img.shields.io/badge/TailwindCSS-v3-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" /></a>
-    <a href="#features"><img src="https://img.shields.io/badge/Framer_Motion-Animated-FF0055?style=for-the-badge&logo=framer" alt="Framer Motion" /></a>
+    <a href="#-features"><img src="https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js" alt="Next.js 14" /></a>
+    <a href="#-features"><img src="https://img.shields.io/badge/TypeScript-Strict-blue?style=for-the-badge&logo=typescript" alt="TypeScript" /></a>
+    <a href="#-features"><img src="https://img.shields.io/badge/TailwindCSS-v3-38B2AC?style=for-the-badge&logo=tailwind-css" alt="Tailwind CSS" /></a>
+    <a href="#-features"><img src="https://img.shields.io/badge/Framer_Motion-Animated-FF0055?style=for-the-badge&logo=framer" alt="Framer Motion" /></a>
   </p>
 </div>
 
@@ -15,72 +15,67 @@
 
 ## 🚀 Overview
 
-Minar Agency is a fully responsive, AI-integrated agency website built for the modern web. We transform how South Asian businesses operate by replacing repetitive tasks with custom AI systems, WhatsApp agents, and robust mobile applications. 
+This repository contains the Minar Agency website: a responsive marketing and lead-generation site for a business automation agency in Bangladesh. It presents the services and case studies, estimates the cost of manual work with an AI calculator, and lets businesses get in touch.
 
-This repository houses the frontend and serverless API architecture for the Minar Agency platform, demonstrating industry-standard React/Next.js engineering.
-
----
-
-## 🎨 The Interface
-
-The user interface is designed to wow users at first glance, featuring a premium **Glassmorphism** aesthetic over a deep space background (`#0A0F1E`). 
-
-Key interface highlights include:
-- **Dynamic Navigation:** A dual-tier navigation system (Top Bar + Main Nav) with staggered Framer Motion dropdowns.
-- **Aria — AI Chat Widget:** A floating, context-aware AI assistant utilizing Anthropic's Claude API that provides real-time consulting.
-- **Interactive Calculators:** Dynamic ROI and automation calculators featuring smooth transitions and instant feedback.
-- **Micro-Animations:** Hover states, scroll-linked animations, and animated gradients that make the website feel alive.
+It is built with the Next.js 14 App Router, strict TypeScript, Tailwind CSS and Framer Motion.
 
 ---
 
-## 🏗️ Architecture Diagram
+## ✨ Features
+
+- **Home page:** hero, problem and solution, calculator, featured work and a contact section.
+- **AI cost calculator:** estimates the hours a business loses to manual work each week, using Google Gemini.
+- **Case studies:** a listing page plus a statically generated page for each study.
+- **Services and contact pages:** the contact page also links to WhatsApp and email.
+- **SEO:** page metadata, a social preview image, `sitemap.xml` and `robots.txt`.
+- **Security headers:** set for every route in `next.config.mjs`.
+
+### Pages and API routes
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Home page |
+| `/services` | List of services |
+| `/case-studies` | All case studies |
+| `/case-studies/[slug]` | One case study |
+| `/contact` | Contact form and direct contact details |
+| `POST /api/calculator` | Returns the calculator estimate from Gemini |
+| `POST /api/contact` | Validates a contact form submission with Zod |
+
+---
+
+## 🏗️ Project Structure
 
 ```text
 MinarIT/
-├── docs/                 # Documentation (Code Standards, Architecture, Git Workflow)
-├── public/               # Static assets (Images, SVGs, Next.js icons)
+├── docs/                 # Code standards, architecture, Git workflow, onboarding
+├── public/               # Logo, social preview image, touch icon
 ├── src/
-│   ├── app/              # Next.js App Router (Pages & API Endpoints)
-│   │   ├── api/          # Serverless Edge APIs (Claude AI, Contact, Calculator)
-│   │   ├── blog/         # Dynamic Blog Routing
-│   │   └── case-studies/ # Dynamic Case Studies
-│   ├── components/       # Reusable React UI Components
-│   │   ├── ai/           # Chat Widget & AI Interfaces
-│   │   ├── forms/        # Zod-validated input forms
-│   │   ├── layout/       # Navbar, Mobile Menu, Footer
-│   │   └── sections/     # Page-specific sections (Hero, Testimonials, etc.)
-│   ├── constants/        # Centralized configurations & AI system prompts
-│   ├── hooks/            # Custom React hooks (scroll, intersection, etc.)
-│   ├── lib/              # Utility functions and Claude AI Singletons
-│   └── types/            # Global strict TypeScript definitions
-├── .eslintrc.json        # ESLint Configuration
-├── tailwind.config.ts    # Tailwind CSS Design System
-└── tsconfig.json         # Strict TypeScript Configuration
+│   ├── app/              # Next.js App Router
+│   │   ├── api/          # calculator and contact endpoints
+│   │   ├── case-studies/ # Listing and [slug] pages
+│   │   ├── contact/
+│   │   ├── services/
+│   │   ├── layout.tsx    # Root layout, fonts and site metadata
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── layout/       # Navbar and Footer
+│   │   └── sections/     # Page sections (Hero, Calculator, FeaturedWork, etc.)
+│   ├── constants/        # site.ts: contact details, navigation, services, case studies
+│   ├── lib/validations/  # Zod schemas
+│   └── types/            # Shared API types
+├── .eslintrc.json
+├── next.config.mjs
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
----
-
-## ⏳ The Present vs. The Future
-
-### **The Present (V1 Implementation)**
-Currently, the platform operates as a high-conversion, highly-interactive marketing and lead-generation engine. 
-- **Strict Architecture:** Enforced absolute imports, modular `src/` directory, and strictly typed props/responses.
-- **Serverless AI:** Directly integrates with Anthropic Claude via Next.js Edge/Node API routes.
-- **Centralized Constants:** All text, navigation, prompts, and animations are managed via a single source of truth (`src/constants`).
-- **Zero "any" Types:** 100% strict TypeScript adherence across all files.
-
-### **The Future (V2 Roadmap)**
-The platform is designed to scale from an agency website into a full client portal.
-- **Client Dashboard Integration:** Allowing clients to log in and monitor their deployed AI agents, WhatsApp bots, and ROI metrics in real-time.
-- **Database Architecture:** Connecting to a Postgres/Supabase backend to persistently store AI consultant conversation histories, case studies, and form submissions.
-- **Multi-Agent Orchestration:** Upgrading Aria from a basic chat widget to a multi-agent system capable of booking meetings, sending emails, and drafting proposals autonomously.
-- **Dynamic Content Management (CMS):** Moving blog posts and case studies from localized data structures to a headless CMS (like Sanity or Payload).
+To change contact details, navigation links, services or case studies, edit `src/constants/site.ts`.
 
 ---
 
 ## 🛠️ Getting Started
-
-To run this project locally, follow these steps:
 
 ### 1. Clone the repository
 ```bash
@@ -93,22 +88,40 @@ cd MinarIT
 npm install
 ```
 
-### 3. Configure Environment Variables
-Create a `.env` file in the root directory based on `.env.example`:
+### 3. Configure environment variables
+Create a `.env.local` file in the root directory:
 ```env
-ANTHROPIC_API_KEY=your_claude_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-### 4. Run the Development Server
+The calculator needs this key and shows an error without it. The rest of the site runs without any environment variables.
+
+### 4. Run the development server
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Other commands
+
+| Command | What it does |
+|---------|--------------|
+| `npm run build` | Type-checks and builds for production |
+| `npm run start` | Serves the production build |
+| `npm run type-check` | Runs TypeScript without building |
+| `npm run lint:check` | Runs ESLint |
+| `npm run lint` | Runs ESLint and fixes what it can |
 
 ---
 
+## 🗺️ Roadmap
 
+- **Contact form delivery:** submissions are validated and logged on the server, but not yet emailed or stored.
+- **Client portal:** a login area where clients can see their systems and results.
+- **CMS:** move case studies out of `src/constants/site.ts` into a headless CMS.
+
+---
 
 <div align="center">
   <p>Built by Minar Agency Team.</p>
