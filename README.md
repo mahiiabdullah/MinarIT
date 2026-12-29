@@ -40,7 +40,7 @@ It is built with the Next.js 14 App Router, strict TypeScript, Tailwind CSS and 
 | `/case-studies/[slug]` | One case study |
 | `/contact` | Contact form and direct contact details |
 | `POST /api/calculator` | Returns the calculator estimate from Gemini |
-| `POST /api/contact` | Validates a contact form submission with Zod |
+| `POST /api/contact` | Validates a contact form submission and emails it through Resend |
 
 ---
 
@@ -92,9 +92,15 @@ npm install
 Create a `.env.local` file in the root directory:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
+RESEND_API_KEY=your_resend_api_key_here
+RESEND_FROM_EMAIL=sender@your-verified-domain.com
+RESEND_TO_EMAIL=where-enquiries-go@example.com
 ```
 
-The calculator needs this key and shows an error without it. The rest of the site runs without any environment variables.
+- **Calculator:** needs `GEMINI_API_KEY` and shows an error without it.
+- **Contact form:** needs all three `RESEND_` variables in production and shows an error without them. In development, submissions are logged to the console instead. `RESEND_FROM_EMAIL` must use a domain verified in Resend.
+
+The rest of the site runs without any environment variables.
 
 ### 4. Run the development server
 ```bash
@@ -117,7 +123,6 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## 🗺️ Roadmap
 
-- **Contact form delivery:** submissions are validated and logged on the server, but not yet emailed or stored.
 - **Client portal:** a login area where clients can see their systems and results.
 - **CMS:** move case studies out of `src/constants/site.ts` into a headless CMS.
 

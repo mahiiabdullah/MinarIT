@@ -4,23 +4,16 @@
 
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { contactSubmissionSchema } from '@/lib/validations/forms';
+import { sendContactEmail } from '@/lib/email';
+import {
+  contactSubmissionSchema,
+  type ContactSubmission,
+} from '@/lib/validations/forms';
 import type { ApiResponse } from '@/types/api';
-
-interface ContactSubmissionData {
-  name: string;
-  email: string;
-  company?: string;
-  phone?: string;
-  industry?: string;
-  service?: string | string[];
-  budget?: string;
-  message: string;
-}
 
 export async function POST(
   req: NextRequest
-): Promise<NextResponse<ApiResponse<ContactSubmissionData>>> {
+): Promise<NextResponse<ApiResponse<ContactSubmission>>> {
   try {
     // Step 1: Parse and validate input with Zod
     const body: unknown = await req.json();
@@ -39,11 +32,9 @@ export async function POST(
 
     const data = result.data;
 
-    // Step 2: Business logic
-    // TODO(team): Integrate with email service (SendGrid, Resend, etc.)
-    // TODO(team): Store in database
-    // TODO(team): Send Slack notification
-    console.log('[API /contact] Form submission:', data);
+    // Step 2: Email the submission. This throws if it was not accepted, so the
+    // visitor never sees a success message for a lead that was lost.
+    await sendContactEmail(data);
 
     // Step 3: Return consistent success shape
     return NextResponse.json({

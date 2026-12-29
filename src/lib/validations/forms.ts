@@ -108,19 +108,19 @@ export const chatRequestSchema = z.object({
 });
 
 // ─── API Route: Contact Submission ────────────────────────────────────────────
-// Relaxed vs the UI form — the API accepts any string for industry/budget/service
-// since the contact form has different option sets than the Zod enum.
+// Matches the fields sent by ContactPage and ContactCTA. Only name, email and
+// message are required, because ContactCTA sends nothing else.
 
 export const contactSubmissionSchema = z.object({
   name: nameField,
   email: emailField,
-  company: z.string().max(100).optional(),
-  phone: z.string().max(20).optional(),
-  industry: z.string().max(100).optional(),
-  service: z.union([z.string(), z.array(z.string())]).optional(),
+  business: z.string().max(100).optional(),
+  whatsapp: z.string().max(30).optional(),
   budget: z.string().max(50).optional(),
   message: z.string().min(1, 'Message is required').max(2000),
 });
+
+export type ContactSubmission = z.infer<typeof contactSubmissionSchema>;
 
 // ─── API Route: Calculator Request ────────────────────────────────────────────
 
