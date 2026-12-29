@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { CASE_STUDIES } from "@/constants/site";
 import CaseStudyDetail from "@/components/sections/CaseStudyDetail";
 

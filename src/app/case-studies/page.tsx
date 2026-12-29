@@ -1,4 +1,4 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import CaseStudiesPage from "@/components/sections/CaseStudiesPage";
 
 export const metadata: Metadata = {

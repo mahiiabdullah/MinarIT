@@ -3,7 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import Link from "next/link";
-import { CASE_STUDIES } from "@/constants/site";
+import type { CASE_STUDIES } from "@/constants/site";
 
 type CaseStudy = (typeof CASE_STUDIES)[number];
 

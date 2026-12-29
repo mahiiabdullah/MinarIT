@@ -31,9 +31,6 @@
       "error",
       { "prefer": "type-imports", "disallowTypeAnnotations": false }
     ],
-    "@typescript-eslint/no-unnecessary-type-assertion": "warn",
-    "@typescript-eslint/prefer-nullish-coalescing": "warn",
-    "@typescript-eslint/prefer-optional-chain": "warn",
 
     // ─── Console Rules ──────────────────────────────────────────────
     // Allow console.error and console.warn for legitimate logging.
@@ -63,6 +60,18 @@
     "react/self-closing-comp": ["warn", { "component": true, "html": false }]
   },
   "overrides": [
+    {
+      // Type-aware rules need the TypeScript project to be loaded
+      "files": ["**/*.ts", "**/*.tsx"],
+      "parserOptions": {
+        "project": "./tsconfig.json"
+      },
+      "rules": {
+        "@typescript-eslint/no-unnecessary-type-assertion": "warn",
+        "@typescript-eslint/prefer-nullish-coalescing": "warn",
+        "@typescript-eslint/prefer-optional-chain": "warn"
+      }
+    },
     {
       // Relax rules in API routes where 'any' is sometimes unavoidable
       // for third-party SDK response types

@@ -1,4 +1,4 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
 import { CASE_STUDIES } from '@/constants/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
